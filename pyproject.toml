@@ -1,0 +1,12 @@
+[project]
+name = "dedup-tool"
+version = "0.1.0"
+description = "NAS 重复文件扫描与分析 CLI 工具"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+dedup-tool = "dedup_tool.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

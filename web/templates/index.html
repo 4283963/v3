@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAS 去重分析 — 垂直存储结构建议图</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>NAS 去重分析</h1>
+    <div class="controls">
+      <input type="text" id="scanPath" placeholder="/path/to/scan" />
+      <button id="scanBtn">扫描目录</button>
+      <button id="loadBtn">加载报告</button>
+      <input type="file" id="fileInput" accept=".json" style="display:none" />
+      <button id="scriptBtn">生成回收站脚本</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="summary" class="hidden">
+      <div class="stat-cards">
+        <div class="card"><span class="label">总文件数</span><span id="totalFiles" class="value">0</span></div>
+        <div class="card"><span class="label">总大小</span><span id="totalSize" class="value">-</span></div>
+        <div class="card"><span class="label">重复组数</span><span id="dupGroups" class="value">0</span></div>
+        <div class="card"><span class="label">重复文件数</span><span id="dupFiles" class="value">0</span></div>
+        <div class="card"><span class="label">可释放空间</span><span id="wasted" class="value">-</span></div>
+        <div class="card"><span class="label">疑似碎片</span><span id="fragments" class="value">0</span></div>
+      </div>
+    </section>
+
+    <section id="offenders" class="hidden">
+      <h2>重灾区 TOP 10</h2>
+      <table id="offendersTable">
+        <thead><tr><th>#</th><th>文件夹</th><th>重复文件</th><th>可释放空间</th><th>风险</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="tree-section" class="hidden">
+      <h2>垂直存储结构建议图</h2>
+      <div id="tree"></div>
+    </section>
+
+    <section id="script-section" class="hidden">
+      <h2>回收站预处理脚本</h2>
+      <select id="shellSelect">
+        <option value="bash">Bash (macOS / Linux)</option>
+        <option value="powershell">PowerShell (Windows)</option>
+      </select>
+      <button id="downloadScriptBtn">下载脚本</button>
+      <pre id="scriptOutput"></pre>
+    </section>
+  </main>
+
+  <div id="loading" class="loading hidden">分析中...</div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
